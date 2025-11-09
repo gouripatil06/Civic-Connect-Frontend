@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubli–Dharwad Civic Connect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #020024, #090979, #00d4ff);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #5ef1ff;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00eaff;
+    }
+
+    .hero {
+      text-align: center;
+      margin-top: 70px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #5ef1ff, #00ffb3, #ffee00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(94, 241, 255, 0.5);
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: #e0e0e0;
+      font-size: 1.1rem;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 35px;
+      width: 340px;
+      margin-top: 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-container h3 {
+      text-align: center;
+      color: #ffcc33;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      transition: 0.3s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #cfcfcf;
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 10px #00f7ff;
+    }
+
+    input[type="file"] {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px dashed #aaa;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      box-shadow: 0 0 10px #0072ff;
+      transition: all 0.4s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #00ffb3, #00c6ff);
+      box-shadow: 0 0 20px #00eaff;
+      transform: scale(1.05);
+    }
+
+    #locationStatus {
+      text-align: center;
+      color: #ccc;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #bbb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏙️ Hubli–Dharwad Civic Connect</h1>
+    <nav>
+      <a href="#">Report Issue</a>
+      <a href="#">Dashboard</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Empowering Citizens. Enhancing City Life.</h2>
+    <p>Report civic issues with photos & live location for rapid municipal action.</p>
+
+    <div class="form-container">
+      <h3>📍 Report a Civic Issue</h3>
+      <form id="reportForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email (optional)">
+        <textarea placeholder="Describe the issue (e.g., pothole, garbage...)" rows="3" required></textarea>
+        <input type="file" accept="image/*">
+        <button type="button" id="getLocationBtn">📡 Get My Location</button>
+        <p id="locationStatus">Location not captured</p>
+        <button type="submit">🚀 Submit Report</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Hubli–Dharwad Civic Connect | Designed with ❤️ for Smart City Mission
+  </footer>
+
+  <script>
+    const locationBtn = document.getElementById('getLocationBtn');
+    const locationStatus = document.getElementById('locationStatus');
+
+    locationBtn.addEventListener('click', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const { latitude, longitude } = pos.coords;
+            locationStatus.innerText = `📍 Latitude: ${latitude.toFixed(4)}, Longitude: ${longitude.toFixed(4)}`;
+            locationStatus.style.color = '#00ffb3';
+          },
+          () => {
+            locationStatus.innerText = '❌ Unable to fetch location';
+            locationStatus.style.color = '#ff6666';
+          }
+        );
+      } else {
+        locationStatus.innerText = '❌ Geolocation not supported';
+      }
+    });
+
+    document.getElementById('reportForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("✅ Civic issue submitted successfully!");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubli–Dharwad Civic Connect</title>
+  <style>
+    /* === GLOBAL VARIABLES === */
+    :root {
+      --primary: #0077ff;
+      --secondary: #00b894;
+      --danger: #ff5252;
+      --bg: #f4f7fa;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe, #f0fdfa);
+      background-size: 300% 300%;
+      animation: bgShift 15s ease infinite;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === HEADER === */
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      color: white;
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      border-bottom-left-radius: 60px;
+      border-bottom-right-radius: 60px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      margin-top: 6px;
+    }
+
+    /* === MAIN CONTENT === */
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 25px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      border-left: 5px solid var(--secondary);
+      padding-left: 10px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    /* === FORM === */
+    input, textarea, select {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      background: #fff;
+      transition: border 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border: 1px solid var(--primary);
+      outline: none;
+      box-shadow: 0 0 5px rgba(0, 119, 255, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 1rem;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .location {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* === REPORT LIST === */
+    .report-card {
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 15px;
+      background: #f9fafb;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+      background: var(--secondary);
+    }
+
+    .map-preview {
+      width: 100%;
+      height: 180px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #c7d2fe, #93c5fd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e3a8a;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    footer span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛠 Hubli–Dharwad Civic Connect</h1>
+    <p>Empowering citizens to report and resolve civic issues swiftly</p>
+  </header>
+
+  <main>
+    <section class="glass-card">
+      <h2>📝 Report a Civic Issue</h2>
+      <form id="reportForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email (optional)" />
+        <textarea id="description" placeholder="Describe the issue (e.g., pothole, garbage, streetlight failure)" required></textarea>
+        <input type="file" id="photo" accept="image/*" />
+        <button type="button" onclick="getLocation()">📍 Capture My Location</button>
+        <p class="location" id="location">Location not captured yet</p>
+        <button type="submit">🚀 Submit Report</button>
+      </form>
+    </section>
+
+    <section class="glass-card">
+      <h2>📂 My Submitted Reports</h2>
+      <div id="reportList"></div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 <span>Hubli–Dharwad Civic Connect</span> | Transparency through Technology 🌐
+  </footer>
+
+  <script>
+    // === LOCATION CAPTURE ===
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        alert("Geolocation not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      const lat = position.coords.latitude.toFixed(5);
+      const lng = position.coords.longitude.toFixed(5);
+      document.getElementById("location").textContent = `📍 Lat: ${lat}, Lng: ${lng}`;
+      document.getElementById("location").style.color = "#16a34a";
+    }
+
+    function showError() {
+      document.getElementById("location").textContent = "⚠️ Unable to fetch location. Please allow GPS access.";
+      document.getElementById("location").style.color = "#dc2626";
+    }
+
+    // === FORM SUBMIT ===
+    document.getElementById("reportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const desc = document.getElementById("description").value;
+      const loc = document.getElementById("location").textContent;
+
+      // Backend integration
+      const data = { name, email, description: desc, location: loc };
+
+      const res = await fetch("http://localhost:4000/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        const card = document.createElement("div");
+        card.className = "report-card";
+        card.innerHTML = `
+          <div class="report-header">
+            <strong>${name}</strong>
+            <span class="status">Pending</span>
+          </div>
+          <p>${desc}</p>
+          <p style="font-size:0.85rem;color:#475569;margin-top:4px;">${loc}</p>
+          <div class="map-preview">🗺 Location Preview</div>
+        `;
+        document.getElementById("reportList").prepend(card);
+        e.target.reset();
+        document.getElementById("location").textContent = "Location not captured yet";
+        alert("✅ Report submitted successfully!");
+      } else {
+        alert("❌ Error submitting report!");
+      }
+    });
+  </script>
+</body>
+</html>
